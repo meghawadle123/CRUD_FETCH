@@ -16,7 +16,7 @@ function snackbar(msg, icon) {
     Swal.fire({
         title: msg,
         icon: icon,
-        timer: 2500
+        timer: 2000
     })
 }
 
@@ -26,12 +26,12 @@ function creatCards(arr) {
         result += `<div class="col-md-4 mb-4" id="${arr[i].id}">
       <div class="card h-100">
         <div class="card-header">
-          <h3>${arr[i].title}</h3>
+          <h3>${arr[i].title.toLowerCase()}</h3>
         </div>
 
         <div class="card-body">
           <p>${arr[i].body}</p>
-          <p><strong>UserId:</strong> ${arr[i].userId}</p>
+          <p><strong>UserID:</strong> ${arr[i].userId}</p>
         </div>
 
         <div class="card-footer d-flex justify-content-between">
@@ -53,7 +53,7 @@ function fetchPosts() {
         body: null,
         headers: {
             "content-type": "application/json",
-            "auth": "token from local storage"
+            Auth: "Token dev456"
         }
     })
         .then(res => {
@@ -133,7 +133,7 @@ function onsubmithandler(eve) {
 function onremove(eve) {
     let remove_id = eve.closest(".col-md-4").id;
 
-    let getconfirm = confirm(`Are you want to remove`);
+    let getconfirm = confirm(`Are you sure?`);
     if (getconfirm) {
         let REMOVE_URL = `${BASE_URL}/posts/${remove_id}`;
         fetch(REMOVE_URL, {
